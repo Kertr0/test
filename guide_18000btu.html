@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТН 18000 BTU (ZL-R300A,Север Лен. Области)</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f1f5f9; color: #1e293b; margin: 0; padding: 14px; }
+  .wrap { max-width: 1200px; margin: 0 auto; background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  h2 { margin: 0 0 12px; font-size: 19px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+  .tab { padding: 8px 16px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; font-weight: 600; cursor: pointer; font-size: 13px; }
+  .tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .pane { display: none; }
+  .pane.active { display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
+  th, td { border: 1px solid #e2e8f0; padding: 7px 9px; text-align: center; }
+  th { background: #f8fafc; font-weight: 700; }
+  td.left { text-align: left; }
+  tr.frost { background: #fef2f2; }
+  .badge { background: #dbeafe; color: #1e40af; padding: 2px 7px; border-radius: 4px; font-weight: 700; }
+  .note { background: #f8fafc; border-left: 4px solid #2563eb; padding: 10px 12px; font-size: 13px; margin-bottom: 14px; border-radius: 4px; }
+  .toggles { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .tgl { padding: 5px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; user-select: none; }
+  .tgl.off { opacity: 0.4; }
+  .cbox { position: relative; height: 440px; border: 1px solid #e2e8f0; border-radius: 8px; }
+  canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+  .tip { position: absolute; pointer-events: none; background: rgba(15,23,42,0.92); color: #fff; padding: 8px 10px; border-radius: 6px; font-size: 12px; line-height: 1.45; display: none; z-index: 10; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h2>Справочник ТН 18 000 BTU (R22, ZL-R300A — Север Лен. Области)</h2>
+  <div class="tabs">
+    <div class="tab active" id="t0">1. Все параметры</div>
+    <div class="tab" id="t1">2. Таблица прогноза COP</div>
+    <div class="tab" id="t2">3. График COP / T улицы</div>
+  </div>
+
+  <div class="pane active" id="p0">
+    <div class="note"><b>Расчётная база для 18 000 BTU:</b> номинал ~5,0–5,2 кВт тепла, фреон R22, рекомендуемый проток воды <b>750–900 л/ч</b> (дельта ~5 К), площадь ПТО от <b>0,65–0,85 м²</b>.</div>
+    <table>
+      <tr><th>Код</th><th>Группа</th><th>Параметр</th><th>Значение</th><th>Обоснование для 18 000 BTU (R22)</th></tr>
+      <tr><td><b>F1</b></td><td>ЭРВ</td><td class="left">Максимальный ход ЭРВ</td><td><span class="badge">500</span></td><td class="left">Полный ход шагового клапана.</td></tr>
+      <tr><td><b>F2</b></td><td>ЭРВ</td><td class="left">Режим управления</td><td><span class="badge">1</span></td><td class="left">Автоматическое поддержание целевого перегрева.</td></tr>
+      <tr><td><b>F3</b></td><td>ЭРВ</td><td class="left">Минимум открытия ЭРВ</td><td><span class="badge">115</span></td><td class="left">Увеличено пропорционально мощности (18k vs 12k) для защиты от перегрева нагнетания R22.</td></tr>
+      <tr><td><b>F4</b></td><td>ЭРВ</td><td class="left">Период опроса ЭРВ (сек)</td><td><span class="badge">8</span></td><td class="left">Быстрый возврат клапана после дефроста без раскачки.</td></tr>
+      <tr><td><b>F5</b></td><td>ЭРВ</td><td class="left">Целевой перегрев (К)</td><td><span class="badge">4</span></td><td class="left">Оптимальный баланс КПД испарителя и безопасности компрессора.</td></tr>
+      <tr><td><b>F6</b></td><td>ЭРВ</td><td class="left">Грубый шаг ЭРВ</td><td><span class="badge">16</span></td><td class="left">Ускоренная отработка больших отклонений.</td></tr>
+      <tr><td><b>F7</b></td><td>ЭРВ</td><td class="left">Средний шаг ЭРВ</td><td><span class="badge">12</span></td><td class="left">Спуск с 500 до ~130 шагов после оттайки за 4–5 минут.</td></tr>
+      <tr><td><b>F8</b></td><td>ЭРВ</td><td class="left">Микрошаг ЭРВ</td><td><span class="badge">1</span></td><td class="left">Плавное удержание рабочей точки (125–145 шагов).</td></tr>
+      <tr><td><b>d1</b></td><td>Дефрост</td><td class="left">Мин. интервал оттаек (мин)</td><td><span class="badge">35</span></td><td class="left">Для высокой влажности Васкелово (85–95%).</td></tr>
+      <tr><td><b>d2</b></td><td>Дефрост</td><td class="left">Вход в дефрост T PIPE (°C)</td><td><span class="badge">-13</span></td><td class="left">База для 0…−3 °C; в морозы ставить T_улицы − 10 °C.</td></tr>
+      <tr><td><b>d3</b></td><td>Дефрост</td><td class="left">Выход из дефроста T PIPE</td><td><span class="badge">16</span></td><td class="left">Полная растопка верхних калачей без перегрева контура.</td></tr>
+      <tr><td><b>d4</b></td><td>Дефрост</td><td class="left">Макс. время дефроста (мин)</td><td><span class="badge">6</span></td><td class="left">Страховочный лимит длительности.</td></tr>
+      <tr><td><b>d5</b></td><td>Дефрост</td><td class="left">Порог T улицы (°C)</td><td><span class="badge">5</span></td><td class="left">Разрешение дефроста в сырую погоду около нуля.</td></tr>
+      <tr><td><b>d6</b></td><td>Дефрост</td><td class="left">Компрессор при реверсе</td><td><span class="badge">0</span></td><td class="left">Без остановки компрессора (требуется ПТО с запасом протока ≥750 л/ч).</td></tr>
+      <tr><td><b>P1/P2</b></td><td>Защита</td><td class="left">Макс. T EXHAUST / коррекция</td><td><span class="badge">95 / 85</span></td><td class="left">Защита нагнетания R22 (при &gt;85 °C ЭРВ приоткрывается).</td></tr>
+    </table>
+  </div>
+
+  <div class="pane" id="p1">
+    <div class="note"><b>Примечание:</b> красным выделена зона тяжёлого инея в Васкелово (+2…−4 °C, влажность 88–95%), где дефросты происходят чаще всего. Подача в тёплый пол +30…+33 °C.</div>
+    <table id="fTable"></table>
+  </div>
+
+  <div class="pane" id="p2">
+    <div class="toggles" id="tgls"></div>
+    <div class="cbox"><canvas id="cv"></canvas><div class="tip" id="tip"></div></div>
+  </div>
+</div>
+
+<script>
+// [T_ул, влажн%, тепло_кВт, потр_Вт, cop_чист, cop_инт, d2]
+var DATA = [
+  [10,"80-85%",4.85,1720,2.82,2.82,-13],
+  [8,"82-88%",4.60,1690,2.72,2.72,-13],
+  [6,"85-90%",4.35,1660,2.62,2.62,-13],
+  [4,"88-94%",4.10,1630,2.52,2.42,-13],
+  [2,"90-95%",3.85,1600,2.41,2.20,-13],
+  [0,"90-95%",3.60,1570,2.29,2.06,-13],
+  [-2,"88-93%",3.35,1540,2.18,2.01,-13],
+  [-4,"86-92%",3.15,1500,2.10,1.96,-14],
+  [-6,"85-90%",2.95,1460,2.02,1.91,-16],
+  [-8,"83-88%",2.80,1410,1.99,1.89,-18],
+  [-10,"82-88%",2.65,1360,1.95,1.86,-20],
+  [-12,"80-86%",2.50,1310,1.91,1.83,-22],
+  [-14,"78-85%",2.35,1260,1.87,1.80,-24],
+  [-16,"76-84%",2.20,1210,1.82,1.76,-26],
+  [-18,"75-82%",2.05,1160,1.77,1.71,-28],
+  [-20,"74-80%",1.90,1110,1.71,1.66,-30]
+];
+
+var ft = document.getElementById('fTable');
+var h = '<tr><th>T улица (°C)</th><th>Влажность</th><th>Тепло (кВт)</th><th>Потребл. (Вт)</th><th>COP нагрев</th><th>COP интегральный</th><th>Параметр d2</th></tr>';
+for (var i = 0; i < DATA.length; i++) {
+  var r = DATA[i];
+  var cls = (r[0] <= 2 && r[0] >= -4) ? ' class="frost"' : '';
+  var tStr = r[0] > 0 ? '+' + r[0] : String(r[0]);
+  h += '<tr' + cls + '><td><b>' + tStr + '</b></td><td>' + r[1] + '</td><td>' + r[2].toFixed(2) + '</td><td>' + r[3] + '</td><td>' + r[4].toFixed(2) + '</td><td><b>' + r[5].toFixed(2) + '</b></td><td><span class="badge">' + r[6] + '</span></td></tr>';
+}
+ft.innerHTML = h;
+
+function showTab(n) {
+  for (var i = 0; i < 3; i++) {
+    document.getElementById('t' + i).className = 'tab' + (i === n ? ' active' : '');
+    document.getElementById('p' + i).className = 'pane' + (i === n ? ' active' : '');
+  }
+  if (n === 2) draw();
+}
+
+document.getElementById('t0').addEventListener('click', function() { showTab(0); });
+document.getElementById('t1').addEventListener('click', function() { showTab(1); });
+document.getElementById('t2').addEventListener('click', function() { showTab(2); });
+
+var LINES = [
+  { idx: 5, name: 'COP интегральный', color: '#059669', min: 1, max: 3.2, on: true },
+  { idx: 4, name: 'COP чистый нагрев', color: '#3b82f6', min: 1, max: 3.2, on: true },
+  { idx: 2, name: 'Тепловая мощность (кВт)', color: '#ef4444', min: 1, max: 5.5, on: true },
+  { idx: 6, name: 'Уставка d2 (°C)', color: '#64748b', min: -35, max: -10, on: false }
+];
+
+var tBox = document.getElementById('tgls');
+for (var j = 0; j < LINES.length; j++) {
+  (function(l) {
+    var b = document.createElement('div');
+    b.className = 'tgl' + (l.on ? '' : ' off');
+    b.style.borderColor = l.color;
+    b.innerHTML = '<span style="color:' + l.color + '">&#9679;</span> ' + l.name;
+    b.addEventListener('click', function() {
+      l.on = !l.on;
+      b.className = 'tgl' + (l.on ? '' : ' off');
+      draw();
+    });
+    tBox.appendChild(b);
+  })(LINES[j]);
+}
+
+var cv = document.getElementById('cv'), ctx = cv.getContext('2d'), hov = -1;
+function draw() {
+  var rc = cv.parentElement.getBoundingClientRect();
+  var dpr = window.devicePixelRatio || 1;
+  cv.width = rc.width * dpr; cv.height = rc.height * dpr;
+  ctx.scale(dpr, dpr);
+  var W = rc.width, H = rc.height, p = { l: 48, r: 54, t: 24, b: 34 };
+  var gW = W - p.l - p.r, gH = H - p.t - p.b;
+  ctx.clearRect(0, 0, W, H);
+
+  function gx(i) { return p.l + (i / (DATA.length - 1)) * gW; }
+  function gy(v, min, max) { return p.t + gH - ((v - min) / (max - min)) * gH; }
+
+  ctx.strokeStyle = '#e2e8f0'; ctx.font = '11px sans-serif'; ctx.fillStyle = '#475569';
+  for (var c = 1.0; c <= 3.0; c += 0.5) {
+    var y = gy(c, 1, 3.2);
+    ctx.beginPath(); ctx.moveTo(p.l, y); ctx.lineTo(p.l + gW, y); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.fillText(c.toFixed(1), p.l - 6, y + 4);
+  }
+  ctx.fillStyle = '#ef4444'; ctx.textAlign = 'left';
+  for (var k = 1; k <= 5; k++) {
+    ctx.fillText(k + ' кВт', p.l + gW + 6, gy(k, 1, 5.5) + 4);
+  }
+  ctx.fillStyle = '#334155'; ctx.textAlign = 'center';
+  for (var i = 0; i < DATA.length; i++) {
+    var r = DATA[i];
+    ctx.fillText((r[0] > 0 ? '+' + r[0] : r[0]) + '°', gx(i), p.t + gH + 18);
+  }
+
+  for (var m = 0; m < LINES.length; m++) {
+    var l = LINES[m];
+    if (!l.on) continue;
+    ctx.strokeStyle = l.color; ctx.lineWidth = 2.4; ctx.beginPath();
+    for (var i = 0; i < DATA.length; i++) {
+      var x = gx(i), y = gy(DATA[i][l.idx], l.min, l.max);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    for (var i = 0; i < DATA.length; i++) {
+      ctx.fillStyle = l.color; ctx.beginPath();
+      ctx.arc(gx(i), gy(DATA[i][l.idx], l.min, l.max), 3.5, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  if (hov >= 0) {
+    ctx.strokeStyle = '#94a3b8'; ctx.beginPath();
+    ctx.moveTo(gx(hov), p.t); ctx.lineTo(gx(hov), p.t + gH); ctx.stroke();
+  }
+}
+
+cv.addEventListener('mousemove', function(e) {
+  var rc = cv.getBoundingClientRect(), mx = e.clientX - rc.left;
+  var idx = Math.round(((mx - 48) / (rc.width - 102)) * (DATA.length - 1));
+  var tip = document.getElementById('tip');
+  if (idx >= 0 && idx < DATA.length) {
+    hov = idx; draw();
+    var r = DATA[idx];
+    var tStr = r[0] > 0 ? '+' + r[0] : String(r[0]);
+    tip.innerHTML = '<b>T улица: ' + tStr + ' °C</b> (влажн. ' + r[1] + ')<br>' +
+      'COP интегральный: <b>' + r[5].toFixed(2) + '</b><br>' +
+      'COP в нагреве: <b>' + r[4].toFixed(2) + '</b><br>' +
+      'Тепловая мощность: <b>' + r[2].toFixed(2) + ' кВт</b> (' + r[3] + ' Вт)<br>' +
+      'Рекомендуемый d2: <b>' + r[6] + ' °C</b>';
+    tip.style.display = 'block';
+    tip.style.left = Math.min(rc.width - 220, Math.max(10, mx + 12)) + 'px';
+    tip.style.top = '14px';
+  } else { hov = -1; tip.style.display = 'none'; draw(); }
+});
+cv.addEventListener('mouseleave', function() { hov = -1; document.getElementById('tip').style.display = 'none'; draw(); });
+window.addEventListener('resize', function() { if (document.getElementById('p2').className.indexOf('active') >= 0) draw(); });
+</script>
+</body>
+</html>
